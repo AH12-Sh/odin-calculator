@@ -8,25 +8,33 @@ const subtract = function(a, b) {
 	return a - b
 };
 
-const sum =  function sumAll(items) {
-  return items.reduce((sum, item) => sum + item, 0); 
-}; 
-
-const multiply = function mulitplyAll(items) {
-  return items.reduce((multiplier, item) => multiplier * item); 
+const divide = function(a, b) {
+	return a / b
 };
 
-const power = function(a, b) {
-  return a ** b	
+
+const multiply = function(a,b) {
+  return a * b
 };
 
-const factorial = function(value) {
-  let totalValue = 1;
-  let multiplier = value; 
 
-  while (multiplier > 0) {
-     totalValue = totalValue * multiplier;
-     multiplier--;  
-  };
-      return totalValue; 
+// operate function - take two values and add the operator
+
+const operate = function (a, operator, b) {
+    
+  if (operator === "-") {
+    return subtract(a,b)
+  }
+    else if (operator === "+") {
+      return add(a,b)
+    }
+
+    else if (operator === "*") {
+      return multiply(a,b)
+    }
+
+    else if (operator === "/" ) {
+      return divide(a,b)
+    }
+
 };
