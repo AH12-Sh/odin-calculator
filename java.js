@@ -36,5 +36,85 @@ const operate = function (a, operator, b) {
     else if (operator === "/" ) {
       return divide(a,b)
     }
-
 };
+
+
+
+
+// function to update display
+
+const display = document.querySelector(".display");
+
+const displayUpdate = function(newText) {
+  display.textContent = newText;
+};
+
+
+
+
+// event listener to listen for clicks and update display
+const allButtons = document.querySelectorAll(".button");
+
+// allButtons.forEach((button) => {                       this function works to update display with number, leaving it her ein case I forget again
+//   button.addEventListener("click", () => {
+//   let text = button.textContent; 
+//   displayUpdate(text);
+
+// });
+// });
+let valueOne = [];
+let valueTwo = [];
+let calculator = [];
+
+allButtons.forEach((button) => {
+  button.addEventListener("click", () => {  
+    console.log(display.textContent);
+    console.log(`this is the value of Value One at the beginning of the function "${valueOne}"`);
+       // adding the "-" sign at the beginning of the sum to make it a negative. 
+      if (valueOne.length === 0 && button.textContent === "-") {
+          valueOne = valueOne + "-"}
+          // if initial input is an operator (not negative) then the sum is 0 "operator" Value two (so 0*2 etc)
+          else if (valueOne.length === 0 &&
+                (button.textContent === "*" || button.textContent === "+" || button.textContent === "/" || button.textContent === "-"))
+                {
+                valueOne = 0;
+                calculator = calculator + button.textContent;}
+                // if  operator has not yet been input, added values to value one, or add operator to calculator function
+          else if (calculator.length === 0) 
+              if (["*", "+", "/"].includes(button.textContent)) {
+                calculator =  calculator = calculator + button.textContent;}
+                else {
+                  valueOne = valueOne + button.textContent;}
+          else if (calculator.length > 0 && ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", ].includes(button.textContent)) {
+            valueTwo = valueTwo + button.textContent;
+          }
+            
+     displayUpdate(valueOne);  
+    
+    console.log(`valueOne at the end of the function is ${valueOne}`);
+       
+});
+});      
+
+// else if (valueOne.length === 0 && ["*", "+", "/"].includes(button.textContent))
+
+// const checkEmpty = function() {
+//   if (valueOne === "") {
+//     console.log("empty") }
+//     // else {
+//       console.log("There is something here.")
+//     }
+
+// if first value is -
+  // logi for first value ? valueOne is empty? 
+//  then if first value is...
+  //    an operator 
+  //  "-" goes on to the string and makes the initial value a negative
+  //  +/*  - first value is 0 and and the operator goes in the operator box
+  //  first value is a number goes into the 
+
+// empty values to be updated by user 
+
+// const calculator = function {
+
+// } 
