@@ -68,31 +68,44 @@ let calculator = [];
 
 allButtons.forEach((button) => {
   button.addEventListener("click", () => {  
-    console.log(display.textContent);
-    console.log(`this is the value of Value One at the beginning of the function "${valueOne}"`);
+       // to get the first variable to be added together. 
        // adding the "-" sign at the beginning of the sum to make it a negative. 
       if (valueOne.length === 0 && button.textContent === "-") {
-          valueOne = valueOne + "-"}
+          valueOne = valueOne + "-"
+          displayUpdate(valueOne)}
           // if initial input is an operator (not negative) then the sum is 0 "operator" Value two (so 0*2 etc)
           else if (valueOne.length === 0 &&
-                (button.textContent === "*" || button.textContent === "+" || button.textContent === "/" || button.textContent === "-"))
+                (button.textContent === "*" || button.textContent === "+" || button.textContent === "/"))
                 {
                 valueOne = 0;
-                calculator = calculator + button.textContent;}
+                calculator = calculator + button.textContent;
+               displayUpdate(valueOne + calculator + valueTwo)}
+
                 // if  operator has not yet been input, added values to value one, or add operator to calculator function
           else if (calculator.length === 0) 
-              if (["*", "+", "/"].includes(button.textContent)) {
-                calculator =  calculator = calculator + button.textContent;}
+              if (["*", "+", "/", "-"].includes(button.textContent)) {
+                calculator =  calculator = calculator + button.textContent;
+              displayUpdate(valueOne + calculator + valueTwo);}
                 else {
-                  valueOne = valueOne + button.textContent;}
+                  valueOne = valueOne + button.textContent;
+                displayUpdate(valueOne + calculator + valueTwo)}
+
+          // to get the second variable 
           else if (calculator.length > 0 && ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", ].includes(button.textContent)) {
             valueTwo = valueTwo + button.textContent;
+            displayUpdate(valueOne + calculator + valueTwo);
           }
-            
-     displayUpdate(valueOne);  
+          // to perform the calculation if variables present in all three slots - valueOne, valueTwo, calculator... 
+          else if ((["="].includes(button.textContent))) {
+            displayUpdate(operate(Number(valueOne), calculator, Number(valueTwo)));
+          }
+          
+            /// what doesn't work at the momnet - more than one operator - the period . button, the clear button, the back button... 
+  
     
     console.log(`valueOne at the end of the function is ${valueOne}`);
-       
+    console.log(`valueTwo at the end of the function is ${valueTwo}`);
+    console.log(`The sum is ${operate(Number(valueOne), calculator, Number(valueTwo))}`);   
 });
 });      
 
