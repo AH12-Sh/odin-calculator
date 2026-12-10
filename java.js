@@ -12,7 +12,6 @@ const divide = function(a, b) {
 	return a / b
 };
 
-
 const multiply = function(a,b) {
   return a * b
 };
@@ -22,19 +21,23 @@ const multiply = function(a,b) {
 const operate = function (a, operator, b) {
     
   if (operator === "-") {
-    return subtract(a,b)
+    return subtract(a,b).toFixed(2)
   }
     else if (operator === "+") {
-      return add(a,b)
+      return add(a,b).toFixed(2)
     }
 
     else if (operator === "*") {
-      return multiply(a,b)
+      return multiply(a,b).toFixed(2)
     }
 
     else if (operator === "/" ) {
-      return divide(a,b)
-    }
+      if (a || b === 0) {
+        return "Infinity"
+      }
+      else {
+      return divide(a,b).toFixed(2)
+    }}
 };
 
 
@@ -55,14 +58,14 @@ const displayUpdate = function(newText) {
 const allButtons = document.querySelectorAll(".button");
 
 
-// event listener for period button so can disable it
-const period = document.getElementById("period");
+// // event listener for period button so can disable it
+// const period = document.getElementById("period");
 
- function periodButton() {
+//  function periodButton() {
         
-            document.getElementById("period")
-                .disabled = "true";
-        } 
+//             document.getElementById("period")
+//                 .disabled = "true";
+//         } 
 
 // allButtons.forEach((button) => {                       this function works to update display with number, leaving it her ein case I forget again
 //   button.addEventListener("click", () => {
@@ -74,6 +77,7 @@ const period = document.getElementById("period");
 let valueOne = [];
 let valueTwo = [];
 let calculator = [];
+let solution = [];
 
 allButtons.forEach((button) => {
   button.addEventListener("click", () => {  
@@ -83,16 +87,22 @@ allButtons.forEach((button) => {
           valueOne = [];
           valueTwo = [];
           calculator = [];
+          solution = [];
+          period.disabled = false;
           displayUpdate(0);
         }
 
+          else if (["&#8592"].includes(button.textContent)) {
+            
+          }
+
        // to get the first variable to be added together. 
        // adding the "-" sign at the beginning of the sum to make it a negative. 
-      else if (valueOne.length === 0 && button.textContent === "-") {
+          else if (valueOne.length === 0 && button.textContent === "-") {
           valueOne = "-"
           displayUpdate(valueOne)}
           // if initial input is an operator (not negative) then the sum is 0 "operator" Value two (so 0*2 etc)
-          else if (valueOne.length === 0 &&
+            else if (valueOne.length === 0 &&
                 (button.textContent === "*" || button.textContent === "+" || button.textContent === "/"))
                 {
                 valueOne = 0;
@@ -100,72 +110,53 @@ allButtons.forEach((button) => {
                displayUpdate(valueOne + calculator)}
 
                 // if  operator has not yet been input, add values to value one, or add operator to calculator function
-          else if (calculator.length === 0) 
+            else if (calculator.length === 0) {
               if (["*", "+", "/", "-"].includes(button.textContent)) {
                 calculator =  calculator + button.textContent;
-              displayUpdate(valueOne + calculator + valueTwo);}
+              displayUpdate(valueOne + calculator + valueTwo);
+              period.disabled = false;}
               else if
                 ((["."].includes(button.textContent))) {
                   period.disabled = true;
                   valueOne = valueOne + button.textContent;
                   displayUpdate(valueOne + calculator + valueTwo)}
-              else if (["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", ].includes(button.textContent)) {
+              else if (solution.length === 0 && (["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", ].includes(button.textContent))) {
                   valueOne = valueOne + button.textContent;
-                displayUpdate(valueOne + calculator + valueTwo)}
+                displayUpdate(valueOne + calculator + valueTwo)}}
 
           // to get the second variable 
-          else if (calculator.length > 0) {
-              if (["."].includes(button.textContent)){
-              valueTwo = valueTwo + button.textContent;
-              period.disabled = true;
-              displayUpdate(valueOne + calculator + valueTwo)};
-              else if (["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].includes(button.textContent)) {
-                valueTwo = valueTwo + button.textContent}};  
+         else if (calculator.length > 0) {
+          if (["."].includes(button.textContent)) {
+            period.disabled = true;
+            valueTwo = valueTwo + button.textContent;
+            displayUpdate(valueOne + calculator + valueTwo)}
+            else if ([".", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].includes(button.textContent)) {
+                valueTwo = valueTwo + button.textContent
+                 displayUpdate(valueOne + calculator + valueTwo)} 
               
           // to perform the calculation if variables present in all three slots - valueOne, valueTwo, calculator... 
-          else if ((["="].includes(button.textContent))) {
-            period.disabled = false;
-            displayUpdate(operate(Number(valueOne), calculator, Number(valueTwo)));
+          else if (["="].includes(button.textContent)) {
+            period.disabled = true;
+            solution = operate(Number(valueOne), calculator, Number(valueTwo));
+            displayUpdate (solution);
+            valueOne = operate(Number(valueOne), calculator, Number(valueTwo));
+            valueTwo = [];
+            calculator = [];
           }
           // to perform calculation if a second operator is inputted... 
           else if (calculator.length > 0 && ["*", "+", "/", "-"].includes(button.textContent)) {
             valueOne = operate(Number(valueOne), calculator, Number(valueTwo))
             valueTwo = [];
             calculator = button.textContent;
+            period.disabled = false;
             displayUpdate(valueOne + calculator);
-            }
+            }};
           
-      
-
-            /// what doesn't work at the momnet - the period . works in value one but not value two? button, the clear button, the back button... 
-  
-    
-    console.log(`valueOne at the end of the function is ${valueOne}`);
-    console.log(`valueTwo at the end of the function is ${valueTwo}`);
-      console.log(`calculator at the end of the function is ${calculator}`);
-    console.log(`The sum is ${operate(Number(valueOne), calculator, Number(valueTwo))}`);   
-});
+      });
 });      
 
-// else if (valueOne.length === 0 && ["*", "+", "/"].includes(button.textContent))
 
-// const checkEmpty = function() {
-//   if (valueOne === "") {
-//     console.log("empty") }
-//     // else {
-//       console.log("There is something here.")
-//     }
+            /// finally the the back button... 
+  
 
-// if first value is -
-  // logi for first value ? valueOne is empty? 
-//  then if first value is...
-  //    an operator 
-  //  "-" goes on to the string and makes the initial value a negative
-  //  +/*  - first value is 0 and and the operator goes in the operator box
-  //  first value is a number goes into the 
-
-// empty values to be updated by user 
-
-// const calculator = function {
-
-// } 
+    
