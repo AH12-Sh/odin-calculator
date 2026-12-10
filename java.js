@@ -17,7 +17,6 @@ const multiply = function(a,b) {
   return a * b
 };
 
-
 // operate function - take two values and add the operator
 
 const operate = function (a, operator, b) {
@@ -68,9 +67,18 @@ let calculator = [];
 
 allButtons.forEach((button) => {
   button.addEventListener("click", () => {  
+
+    // to clear everything, at the top before the logic gets too complicated, overrides anything below neatly. 
+      if ((["Clear"].includes(button.textContent))) {
+          valueOne = [];
+          valueTwo = [];
+          calculator = [];
+          displayUpdate(0);
+        }
+
        // to get the first variable to be added together. 
        // adding the "-" sign at the beginning of the sum to make it a negative. 
-      if (valueOne.length === 0 && button.textContent === "-") {
+      else if (valueOne.length === 0 && button.textContent === "-") {
           valueOne = valueOne + "-"
           displayUpdate(valueOne)}
           // if initial input is an operator (not negative) then the sum is 0 "operator" Value two (so 0*2 etc)
@@ -99,12 +107,22 @@ allButtons.forEach((button) => {
           else if ((["="].includes(button.textContent))) {
             displayUpdate(operate(Number(valueOne), calculator, Number(valueTwo)));
           }
+          // to perform calculation if a second operator is inputted... 
+          else if (calculator.length > 0 && ["*", "+", "/", "-"].includes(button.textContent)) {
+            displayUpdate(operate(Number(valueOne), calculator, Number(valueTwo)))
+            valueOne = operate(Number(valueOne), calculator, Number(valueTwo))
+            valueTwo = [];
+            // simply clear the calculator value to allow new calculator
+            calculator = button.textContent;   }
           
-            /// what doesn't work at the momnet - more than one operator - the period . button, the clear button, the back button... 
+      
+
+            /// what doesn't work at the momnet - the period . button, the clear button, the back button... 
   
     
     console.log(`valueOne at the end of the function is ${valueOne}`);
     console.log(`valueTwo at the end of the function is ${valueTwo}`);
+      console.log(`calculator at the end of the function is ${calculator}`);
     console.log(`The sum is ${operate(Number(valueOne), calculator, Number(valueTwo))}`);   
 });
 });      
