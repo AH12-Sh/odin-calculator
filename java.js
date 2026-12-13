@@ -79,6 +79,18 @@ let valueTwo = [];
 let calculator = [];
 let solution = [];
 
+document.addEventListener("keydown", (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+  const key = event.key === "Enter" ? "=" : event.key;
+  const button = document.querySelector(`button[data-key="${CSS.escape(key)}"]`);
+
+  if (button) {
+    event.preventDefault();
+    button.click();
+  }
+});
+
 allButtons.forEach((button) => {
   button.addEventListener("click", () => {  
 
