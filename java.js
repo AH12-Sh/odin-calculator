@@ -16,7 +16,7 @@ const multiply = function(a,b) {
   return a * b
 };
 
-// operate function - take two values and add the operator
+// operate function - take two values and add the operator, fixed to two decimal places. 
 
 const operate = function (a, operator, b) {
     
@@ -31,16 +31,17 @@ const operate = function (a, operator, b) {
       return multiply(a,b).toFixed(2)
     }
 
-    else if (operator === "/" ) {
-      if (a || b === 0) {
-        return "Infinity"
-      }
-      else {
-      return divide(a,b).toFixed(2)
-    }}
+    else if (operator === "/") {
+        const numA = Number(a);
+         const numB = Number(b);
+
+        if (numB === 0) {
+        return numA === 0 ? "NaN" : numA < 0 ? "-Infinity" : "Infinity";
+  }
+
+  return divide(numA, numB).toFixed(2);
+}
 };
-
-
 
 
 // function to update display
@@ -51,29 +52,19 @@ const displayUpdate = function(newText) {
   display.textContent = newText;
 };
 
+//function to delete last character in a string, used to go back
+const deleteLast = function(string) {
+   let newString = string.slice(0, -1);
+    return newString;
+}
 
 
 
 // event listener to listen for clicks and update display
 const allButtons = document.querySelectorAll(".button");
+const backSpace = document.getElementById("back");
 
 
-// // event listener for period button so can disable it
-// const period = document.getElementById("period");
-
-//  function periodButton() {
-        
-//             document.getElementById("period")
-//                 .disabled = "true";
-//         } 
-
-// allButtons.forEach((button) => {                       this function works to update display with number, leaving it her ein case I forget again
-//   button.addEventListener("click", () => {
-//   let text = button.textContent; 
-//   displayUpdate(text);
-
-// });
-// });
 let valueOne = [];
 let valueTwo = [];
 let calculator = [];
@@ -92,9 +83,19 @@ allButtons.forEach((button) => {
           displayUpdate(0);
         }
 
-          else if (["&#8592"].includes(button.textContent)) {
-            
-          }
+        // to delete last value
+          else if (button.id === "back") {
+                      if (valueTwo.length > 0) {
+                        valueTwo = deleteLast(valueTwo);
+                        displayUpdate(valueOne + calculator + valueTwo);
+                      } else if (calculator.length > 0) {
+                        calculator = "";
+                        displayUpdate(valueOne + calculator);
+                      } else if (valueOne.length > 0) {
+                        valueOne = deleteLast(valueOne);
+                        displayUpdate(valueOne);
+                      }
+                      }
 
        // to get the first variable to be added together. 
        // adding the "-" sign at the beginning of the sum to make it a negative. 
@@ -156,7 +157,7 @@ allButtons.forEach((button) => {
 });      
 
 
-            /// finally the the back button... 
+            /// finally the the back button... just need to stop it deleting display values when the sum is complete. 
   
 
     
