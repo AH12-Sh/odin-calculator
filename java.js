@@ -70,15 +70,35 @@ let valueTwo = [];
 let calculator = [];
 let solution = [];
 
+
+// used gemini to help write this very last bit for keyboard support. Creates a map of keys and fires off a 'click' so the main function registers it as a mouse click.  
+
 document.addEventListener("keydown", (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
 
-  const key = event.key === "Enter" ? "=" : event.key;
-  const button = document.querySelector(`button[data-key="${CSS.escape(key)}"]`);
+  const keyMap = {
+    0: "0", 1: "1", 2: "2", 3: "3", 4: "4",
+    5: "5", 6: "6", 7: "7", 8: "8", 9: "9",
+    ".": ".",
+    "+": "+",
+    "-": "-",
+    "*": "*",
+    "/": "/",
+    Enter: "=",
+    "=": "=",
+    Backspace: "←", 
+    Escape: "Clear", };
 
-  if (button) {
+  const targetText = keyMap[event.key];
+  if (!targetText) return;
+
+  const matchingButton = Array.from(allButtons).find(
+    (button) => button.textContent.trim() === targetText
+  );
+
+  if (matchingButton) {
     event.preventDefault();
-    button.click();
+    matchingButton.click();
   }
 });
 

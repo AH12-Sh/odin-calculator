@@ -1,0 +1,35 @@
+.calculator-body {
+    display: flex;
+    height: 300px;
+    width: 200px;
+    flex-direction: column;
+    border: 2px solid black;
+}
+
+.display {
+    
+    box-sizing: border-box;
+    height: 40px;
+    width: stretch;
+    align-content: center;
+    margin: 10px;
+    background: rgb(255 122 127 / 28%);
+    align-self: center;
+    padding-left: 8px;
+
+}
+
+.numbers {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 5px;
+    padding: 5px;
+    box-sizing: border-box;
+    gap: 3px;
+}
+
+.button {
+    display: flex;
+    background: pink;
+    flex: 1 1 auto;
+}
